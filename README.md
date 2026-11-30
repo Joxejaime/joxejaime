@@ -4,7 +4,7 @@
 
 ## Currently: Fut In (formerly Juega App)
 
-A free iOS, Android and web app for organizing pickup football: sign-ups, balanced teams, ratings and stats. I own development and operations; my partner owns marketing and sales. The dev environment is **live on AWS in a closed test with test users**, on infrastructure I created and configured myself. Production is written but not applied. The source is private because the app is headed to the App Store and Google Play; the architecture, decisions and measurements are public in the portfolio.
+A free iOS, Android and web app for organizing pickup football: sign-ups, balanced teams, ratings and stats. I own development and operations; my partner owns marketing and sales. The dev environment is **live on AWS in a closed test with test users**, on infrastructure I created and configured myself. Production is written but not applied. The source is private because the app is headed to the App Store and Google Play; the architecture, decisions and measurements are public in the portfolio: **[Fut In evidence, drill results and what CI caught →](https://github.com/Joxejaime/devops-portfolio/blob/main/showcase/4-fut-in.md)**
 
 - **Infrastructure as code:** Terraform for the VPC, server, registry, buckets, alarms, budget and cost monitor, applied through a GitHub Actions pipeline (plan on every push, manual apply in a protected environment); the latest apply, on 2026-11-30, added six error-budget alarms.
 - **Keyless delivery:** every push is tested, scanned and deployed by GitHub Actions through OIDC and SSM, with no stored cloud keys and no SSH.
