@@ -6,11 +6,12 @@
 
 A free iOS, Android and web app for organizing pickup football: sign-ups, balanced teams, ratings and stats. I own development and operations; my partner owns marketing and sales. The dev environment is **live on AWS in a closed test with test users**, on infrastructure I created and configured myself. Production is written but not applied. The source is private because the app is headed to the App Store and Google Play; the architecture, decisions and measurements are public in the portfolio.
 
-- **Infrastructure as code:** Terraform for the VPC, server, registry, buckets, alarms, budget and cost monitor, applied through a GitHub Actions pipeline (plan on every push, manual apply in a protected environment); the last plan for dev showed no changes.
+- **Infrastructure as code:** Terraform for the VPC, server, registry, buckets, alarms, budget and cost monitor, applied through a GitHub Actions pipeline (plan on every push, manual apply in a protected environment); the latest apply, on 2026-11-30, added six error-budget alarms.
 - **Keyless delivery:** every push is tested, scanned and deployed by GitHub Actions through OIDC and SSM, with no stored cloud keys and no SSH.
-- **Operations:** SLOs, runbooks, game days, five CloudWatch alarms including an uptime probe (`app-down`, which has not fired for a real outage), and a nightly backup that is restored into a scratch database and verified before it is uploaded.
-- **Measured over 7 days on AWS (to 2026-11-28):** 100% uptime from 16 locations, 0 host failures, 1.9% average CPU, a verified backup every night, and about $0.45 a day (about $14 a month).
-- **Tests in CI (dev, 2026-11-29):** 330 API and 208 mobile tests, plus hadolint, gitleaks and a Trivy image gate on every change.
+- **Operations:** SLOs, runbooks, game days, eleven CloudWatch alarms including an uptime probe (`app-down`, which has not fired for a real outage) and six error-budget burn alarms (deployed, not yet fired), and a nightly backup that is restored into a scratch database and verified before it is uploaded.
+- **Measured over 7 days on AWS (to 2026-11-29):** 100% uptime from 16 locations, 0 host failures, 1.9% average CPU, a verified backup every night, and about $0.46 a day (about $14 a month).
+- **Drilled on the real server (2026-11-30):** I stopped the API on purpose; the `app-down` alarm fired after 8 min 6 s and the site was back about 5 s after I restarted it, with no data lost. A read-only load test sent about 113,000 requests with 0 errors and a p99 of 25 ms.
+- **Tests in CI (dev, 2026-11-30):** 330 API and 208 mobile tests, plus hadolint, gitleaks and a Trivy image gate on every change.
 
 ## DevOps & Cloud portfolio
 
@@ -28,7 +29,7 @@ A free iOS, Android and web app for organizing pickup football: sign-ups, balanc
 
 ## Honest status
 
-Proven and running: the Fut In dev deployment on AWS, its CI and keyless deploy, its alarms and verified backups, and CI on all eight portfolio components. **Not yet proven:** an Argo CD sync on a live cluster, burn-rate alerts on a live system, a production environment for Fut In (written in Terraform with a gated-apply pipeline, not applied), request-level numbers from real users, and a public store release. The portfolio README lists the rest.
+Proven and running: the Fut In dev deployment on AWS, its CI and keyless deploy, its alarms and verified backups, and CI on all eight portfolio components. **Not yet proven:** an Argo CD sync on a persistent cluster (it syncs on a throwaway kind cluster in CI), a burn-rate alarm firing on real traffic (six are deployed), a production environment for Fut In (written in Terraform with a gated-apply pipeline, not applied), request-level numbers from real users, and a public store release. The portfolio README lists the rest.
 
 The work is built with Claude Code under my review and control: I decide what is built, review every change, run and debug it, and own the security decisions.
 
