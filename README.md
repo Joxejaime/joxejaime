@@ -11,7 +11,8 @@ A free iOS, Android and web app for organizing pickup football: sign-ups, balanc
 - **Operations:** SLOs, runbooks, game days, eleven CloudWatch alarms including an uptime probe (`app-down`, which has not fired for a real outage) and six error-budget burn alarms (deployed, not yet fired), and a nightly backup that is restored into a scratch database and verified before it is uploaded.
 - **Measured over 7 days on AWS (to 2026-11-29):** 100% uptime from 16 locations, 0 host failures, 1.9% average CPU, a verified backup every night, and about $0.46 a day (about $14 a month).
 - **Drilled on the real server (2026-11-30):** I stopped the API on purpose; the `app-down` alarm fired after 8 min 6 s and the site was back about 5 s after I restarted it, with no data lost. A read-only load test sent about 113,000 requests with 0 errors and a p99 of 25 ms.
-- **Tests in CI (dev, 2026-11-30):** 330 API and 208 mobile tests, plus hadolint, gitleaks and a Trivy image gate on every change.
+- **Tests in CI (dev, 2026-12-08):** 345 API and 218 mobile tests, plus hadolint, gitleaks and a Trivy image gate on every change.
+- **Security audit and pen test (2026-12-08):** four findings fixed, including a race that could leave a group with two owners; then 119 of 119 attacks blocked with 0 server errors, against the production stack on a development PC (not AWS).
 
 ## DevOps & Cloud portfolio
 
