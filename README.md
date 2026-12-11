@@ -1,17 +1,17 @@
 # Hi, I'm Jaime 👋
 
-**DevOps / Cloud engineer.** I build delivery pipelines, AWS infrastructure and recovery tooling, and I write down exactly what has been run and what hasn't. 3 years of freelance DevOps and cloud consulting (part-time), and co-founder and technical lead of **Fut In** (formerly Juega App), a product I built and operate on AWS. Based in Managua, Nicaragua · open to remote roles across Latin America.
+**DevOps / Cloud engineer.** I build delivery pipelines, AWS infrastructure and recovery tooling, and I write down exactly what has been run and what hasn't. 3 years of freelance DevOps and cloud consulting (part-time), and co-founder and technical lead of **FutIn** (formerly Juega App), a product I built and operate on AWS. Based in Managua, Nicaragua · open to remote roles across Latin America.
 
-## Currently: Fut In (formerly Juega App)
+## Currently: FutIn (formerly Juega App)
 
-A free iOS, Android and web app for organizing pickup football: sign-ups, balanced teams, ratings and stats. I own development and operations; my partner owns marketing and sales. The dev environment is **live on AWS in a closed test with test users**, on infrastructure I created and configured myself. Production is written but not applied. The source is private because the app is headed to the App Store and Google Play; the architecture, decisions and measurements are public in the portfolio: **[Fut In evidence, drill results and what CI caught →](https://github.com/Joxejaime/devops-portfolio/blob/main/showcase/4-fut-in.md)**
+A free iOS, Android and web app for organizing pickup football: sign-ups, balanced teams, ratings and stats. I own development and operations; my partner owns marketing and sales. The dev environment is **live on AWS in a closed test with test users**, and production went live at **futin.app** on 2026-12-10 (no users yet, until the store release), both on infrastructure I created and configured myself. The source is private because the app is headed to the App Store and Google Play; the architecture, decisions and measurements are public in the portfolio: **[FutIn evidence, drill results and what CI caught →](https://github.com/Joxejaime/devops-portfolio/blob/main/showcase/4-fut-in.md)**
 
 - **Infrastructure as code:** Terraform for the VPC, server, registry, buckets, alarms, budget and cost monitor, applied through a GitHub Actions pipeline (plan on every push, manual apply in a protected environment); the latest apply, on 2026-11-30, added six error-budget alarms.
 - **Keyless delivery:** every push is tested, scanned and deployed by GitHub Actions through OIDC and SSM, with no stored cloud keys and no SSH.
 - **Operations:** SLOs, runbooks, game days, eleven CloudWatch alarms including an uptime probe (`app-down`, which has not fired for a real outage) and six error-budget burn alarms (deployed, not yet fired), and a nightly backup that is restored into a scratch database and verified before it is uploaded.
 - **Measured over 7 days on AWS (to 2026-12-07):** 100% uptime from 16 locations, 0 host failures, 3.4% average CPU, 797 requests from the closed test with 0 server errors and 97.5% under 250 ms, a verified backup every night, and about $0.49 a day this week ($0.47 a day since launch, about $14 a month).
 - **Drilled on the real server (2026-11-30):** I stopped the API on purpose; the `app-down` alarm fired after 8 min 6 s and the site was back about 5 s after I restarted it, with no data lost. A read-only load test sent about 113,000 requests with 0 errors and a p99 of 25 ms.
-- **Tests in CI (dev, 2026-12-08):** 345 API and 218 mobile tests, plus hadolint, gitleaks and a Trivy image gate on every change.
+- **Tests in CI (dev and main, 2026-12-10):** 348 API and 218 mobile tests, plus hadolint, gitleaks and a Trivy image gate on every change.
 - **Security audit and pen test (2026-12-08):** four findings fixed, including a race that could leave a group with two owners; then 119 of 119 attacks blocked with 0 server errors, against the production stack on a development PC (not AWS).
 
 ## DevOps & Cloud portfolio
@@ -20,7 +20,7 @@ A free iOS, Android and web app for organizing pickup football: sign-ups, balanc
 
 | Project | What it shows |
 |---|---|
-| **Delivery platform** | A pipeline that refuses to ship a vulnerable image (Trivy, SBOM, cosign), AWS infrastructure in Terraform deployed with no stored cloud keys (GitHub OIDC; the VPC module, bootstrap and deploy role are applied in Fut In), GitOps promotion by pull request, and error-budget SLO alerting with runbooks |
+| **Delivery platform** | A pipeline that refuses to ship a vulnerable image (Trivy, SBOM, cosign), AWS infrastructure in Terraform deployed with no stored cloud keys (GitHub OIDC; the VPC module, bootstrap and deploy role are applied in FutIn), GitOps promotion by pull request, and error-budget SLO alerting with runbooks |
 | **Reliability and recovery** | An LLM gateway that keeps serving through a provider outage, an SRE lab that turns SLOs into alert rules and rehearses failure, and a disaster-recovery autopilot that restores PostgreSQL from verified snapshots |
 | **Developer platform** | `platformctl`: one command scaffolds a production-shaped service that already passes every policy guardrail |
 
@@ -30,7 +30,7 @@ A free iOS, Android and web app for organizing pickup football: sign-ups, balanc
 
 ## Honest status
 
-Proven and running: the Fut In dev deployment on AWS, its CI and keyless deploy, its alarms and verified backups, and CI on all eight portfolio components. **Not yet proven:** an Argo CD sync on a persistent cluster (it syncs on a throwaway kind cluster in CI), a burn-rate alarm firing on real traffic (six are deployed), a production environment for Fut In (written in Terraform with a gated-apply pipeline, not applied), request-level numbers at real scale (the closed test sent 797 requests in a week), and a public store release. The portfolio README lists the rest.
+Proven and running: the FutIn dev deployment on AWS, its CI and keyless deploy, its alarms and verified backups, and CI on all eight portfolio components. **Not yet proven:** an Argo CD sync on a persistent cluster (it syncs on a throwaway kind cluster in CI), a burn-rate alarm firing on real traffic (six are deployed), production under real users (the FutIn production environment is applied and deploying from `main`, but nobody uses it yet), request-level numbers at real scale (the closed test sent 797 requests in a week), and a public store release. The portfolio README lists the rest.
 
 The work is built with Claude Code under my review and control: I decide what is built, review every change, run and debug it, and own the security decisions.
 
