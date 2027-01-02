@@ -13,7 +13,7 @@ A free iOS and Android app for organizing pickup football. I own its infrastruct
 - **Drilled on the real server (2026-11-30):** I stopped the API on purpose; the `app-down` alarm fired after 8 min 6 s and the site was back about 5 s after I restarted it, with no data lost. Since 2026-12-21 production checks every minute and alarms on one failed check (with a retry 5 s later); the new detection time is not measured yet. A read-only load test sent about 113,000 requests with 0 errors and a p99 of 25 ms.
 - **Lost dev server, rebuilt four times on AWS (2026-12-21):** I terminated the dev server and rebuilt it, before and after fixes, once with scripts and once with an Ansible runbook each time. Before the fixes: scripts 15:32, Ansible 36:34 (2 manual restores). After: scripts 12:52, Ansible 7:50, with no manual fix. [The four runs →](https://github.com/Joxejaime/devops-portfolio/blob/main/projects/02-aws-terraform-platform/docs/futin-drill-2026-12-21.md)
 - **Restore drill on production (2026-12-14):** the newest backup, downloaded from S3, restored into a scratch database with exact row counts matching for 19 tables, in 2 s; live data untouched.
-- **Tests in CI (2026-12-31, version 0.9.4, now in production):** 373 API and 236 mobile tests, plus hadolint, gitleaks and a Trivy image gate on every change.
+- **Tests in CI (2027-01-02, on the release now in production):** 386 API and 241 mobile tests, plus hadolint, gitleaks and a Trivy image gate on every change.
 - **Security audit and pen test (2026-12-08):** four findings fixed, including a race that could leave a group with two owners; then 119 of 119 attacks blocked with 0 server errors, against the production stack on a development PC (not AWS).
 
 ## DevOps & Cloud portfolio
